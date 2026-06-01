@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="description" content="A Special Birthday Surprise for Malaika (Mikuu) from Hassnain ❤️" />
+  <meta name="theme-color" content="#ff6b9d" />
+  <title>Happy Birthday Mikuu 🎂❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Dancing+Script:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!--  LOADING SCREEN                                     -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <div id="loader" class="loader-screen">
+    <div class="loader-particles" id="loaderParticles"></div>
+    <div class="loader-content">
+      <div class="loader-rose">🌹</div>
+      <div class="loader-text">
+        <span class="loader-line1">A Special Surprise</span>
+        <span class="loader-line2">For <em>Mikuu</em> ❤️</span>
+      </div>
+      <div class="loader-bar-wrap"><div class="loader-bar" id="loaderBar"></div></div>
+      <div class="loader-percent" id="loaderPercent">0%</div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!--  MUSIC PLAYER                                       -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <div class="music-player" id="musicPlayer">
+    <button class="music-btn" id="musicToggle" title="Play / Pause Music">
+      <span id="musicIcon">🎵</span>
+    </button>
+    <div class="music-info" id="musicInfo">
+      <span>Birthday Song ♪</span>
+      <input type="range" class="vol-slider" id="volSlider" min="0" max="1" step="0.05" value="0.5" />
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!--  NAV DOTS                                           -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <nav class="page-dots" id="pageDots">
+    <span class="dot active" data-page="0"></span>
+    <span class="dot" data-page="1"></span>
+    <span class="dot" data-page="2"></span>
+    <span class="dot" data-page="3"></span>
+    <span class="dot" data-page="4"></span>
+    <span class="dot" data-page="5"></span>
+    <span class="dot" data-page="6"></span>
+    <span class="dot" data-page="7"></span>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!--  CANVAS OVERLAYS                                    -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <canvas id="heartCanvas"></canvas>
+  <canvas id="fireworksCanvas"></canvas>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!--  FLOATING COMPLIMENTS                               -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <div id="complimentBubble" class="compliment-bubble hidden"></div>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!--  CLICK HEARTS                                       -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <div id="clickHearts"></div>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!--  MAIN WRAPPER                                       -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <div class="site-wrapper" id="siteWrapper">
+
+    <!-- ─── PAGE 0 : LANDING ─────────────────────────── -->
+    <section class="page" id="page0" data-index="0">
+      <div class="page-bg page0-bg"></div>
+      <div class="floating-hearts-bg" id="floatingHeartsBg"></div>
+      <div class="sparkle-field" id="sparkleField"></div>
+      <div class="page0-content">
+        <div class="page0-tag animate-fade-down">✦ From Hassnain, With Love ✦</div>
+        <h1 class="page0-title animate-fade-up">
+          <span class="title-line1">For My</span>
+          <span class="title-line2">Dearest</span>
+          <span class="title-line3">Mikuu</span>
+        </h1>
+        <p class="page0-sub animate-fade-up delay2">Something magical awaits you…</p>
+        <button class="cta-btn animate-fade-up delay3" id="openSurpriseBtn">
+          <span class="btn-inner">Open Your Surprise 🎁</span>
+          <span class="btn-glow"></span>
+        </button>
+        <div class="page0-roses animate-fade-up delay4">🌹 🌷 🌹</div>
+      </div>
+    </section>
+
+    <!-- ─── PAGE 1 : BIRTHDAY MESSAGE ────────────────── -->
+    <section class="page hidden" id="page1" data-index="1">
+      <canvas class="confetti-canvas" id="confettiCanvas1"></canvas>
+      <div class="page-bg page1-bg"></div>
+      <div class="page1-content">
+        <div class="bday-crown animate-pop">👑</div>
+        <h2 class="bday-title animate-pop delay1">Happy Birthday</h2>
+        <h1 class="bday-name animate-pop delay2">Malaika ❤️</h1>
+        <div class="bday-divider animate-pop delay3">✦ ✦ ✦</div>
+        <h3 class="bday-nick animate-pop delay4">My Sweet Mikuu 🌹</h3>
+        <p class="bday-sub animate-pop delay5">
+          Today the universe celebrates the day you were born — <br />
+          and so does my heart. 💖
+        </p>
+        <div class="bday-balloons">
+          <span class="balloon b1">🎈</span>
+          <span class="balloon b2">🎀</span>
+          <span class="balloon b3">🎈</span>
+          <span class="balloon b4">🎊</span>
+          <span class="balloon b5">🎈</span>
+        </div>
+        <button class="nav-btn" id="toLetter">Continue 💌</button>
+      </div>
+    </section>
+
+    <!-- ─── PAGE 2 : LOVE LETTER ─────────────────────── -->
+    <section class="page hidden" id="page2" data-index="2">
+      <div class="page-bg page2-bg"></div>
+      <div class="page2-content">
+        <h2 class="section-label animate-fade-down">A Letter For You</h2>
+        <div class="envelope-wrap" id="envelopeWrap">
+          <!-- Envelope closed state -->
+          <div class="envelope" id="envelope">
+            <div class="env-body">
+              <div class="env-flap" id="envFlap"></div>
+              <div class="env-heart">💌</div>
+              <div class="env-seal">Tap to Open</div>
+            </div>
+          </div>
+          <!-- Letter -->
+          <div class="letter" id="letter">
+            <div class="letter-header">
+              <span class="letter-rose">🌹</span>
+              <span class="letter-date" id="letterDate"></span>
+              <span class="letter-rose">🌹</span>
+            </div>
+            <p class="letter-greeting">My Dearest Mikuu,</p>
+            <div class="letter-body" id="letterBody"></div>
+            <p class="letter-sign">Forever yours,<br /><strong>Hassnain</strong> 💕</p>
+          </div>
+        </div>
+        <button class="nav-btn hidden" id="toGallery">Next: Our Memories 📸</button>
+      </div>
+    </section>
+
+    <!-- ─── PAGE 3 : MEMORY GALLERY ──────────────────── -->
+    <section class="page hidden" id="page3" data-index="3">
+      <div class="page-bg page3-bg"></div>
+      <div class="page3-content">
+        <h2 class="section-label animate-fade-down">Our Beautiful Memories 📸</h2>
+        <p class="section-sub animate-fade-up">Every moment with you is my favourite memory.</p>
+        <div class="gallery-grid" id="galleryGrid">
+          <!-- Dynamically generated -->
+        </div>
+        <button class="nav-btn" id="toReasons">Next: Why You're Special 💖</button>
+      </div>
+      <!-- Lightbox -->
+      <div class="lightbox hidden" id="lightbox">
+        <button class="lb-close" id="lbClose">✕</button>
+        <div class="lb-img-wrap">
+          <div class="lb-img" id="lbImg"></div>
+          <p class="lb-caption" id="lbCaption"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── PAGE 4 : REASONS ─────────────────────────── -->
+    <section class="page hidden" id="page4" data-index="4">
+      <div class="page-bg page4-bg"></div>
+      <div class="page4-content">
+        <h2 class="section-label animate-fade-down">10 Reasons You're My Everything 💝</h2>
+        <div class="reasons-grid" id="reasonsGrid">
+          <!-- Dynamically generated -->
+        </div>
+        <button class="nav-btn" id="toGift">Next: Your Gift 🎁</button>
+      </div>
+    </section>
+
+    <!-- ─── PAGE 5 : GIFT BOX ────────────────────────── -->
+    <section class="page hidden" id="page5" data-index="5">
+      <div class="page-bg page5-bg"></div>
+      <canvas class="confetti-canvas" id="confettiCanvas5"></canvas>
+      <div class="page5-content">
+        <h2 class="section-label animate-fade-down">A Surprise Just For You 🎁</h2>
+        <p class="section-sub">Tap the gift box to unwrap your surprise!</p>
+        <div class="gift-scene" id="giftScene">
+          <div class="gift-box" id="giftBox">
+            <div class="gift-lid" id="giftLid">
+              <div class="gift-ribbon-h"></div>
+            </div>
+            <div class="gift-body">
+              <div class="gift-ribbon-v"></div>
+              <div class="gift-bow">🎀</div>
+            </div>
+          </div>
+          <div class="gift-burst hidden" id="giftBurst"></div>
+        </div>
+        <div class="gift-message hidden" id="giftMessage">
+          <p>🌹 My heart is your gift, Mikuu.</p>
+          <p>Every beat — every breath — belongs to you. 💕</p>
+          <p>You are the most precious thing in my world. 🌟</p>
+        </div>
+        <button class="nav-btn" id="toCelebration">Next: Celebration 🎆</button>
+      </div>
+    </section>
+
+    <!-- ─── PAGE 6 : FIREWORKS CELEBRATION ───────────── -->
+    <section class="page hidden" id="page6" data-index="6">
+      <div class="page-bg page6-bg"></div>
+      <div class="page6-content">
+        <h2 class="section-label white animate-fade-down">🎆 Celebration Time! 🎆</h2>
+        <p class="section-sub white">The whole sky is celebrating you, Mikuu!</p>
+        <div class="music-vis" id="musicVis">
+          <div class="vis-bars">
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <p class="vis-label">🎵 Playing for you, Mikuu</p>
+        </div>
+        <div class="float-balloons" id="floatBalloons">
+          <!-- JS generated -->
+        </div>
+        <button class="nav-btn white-btn" id="toFinal">Final Surprise 💌</button>
+      </div>
+    </section>
+
+    <!-- ─── PAGE 7 : FINALE ──────────────────────────── -->
+    <section class="page hidden" id="page7" data-index="7">
+      <div class="page-bg page7-bg"></div>
+      <canvas class="confetti-canvas" id="confettiCanvas7"></canvas>
+      <div class="finale-stars" id="finaleStars"></div>
+      <div class="page7-content">
+        <div class="finale-rose animate-pop">🌹</div>
+        <h1 class="finale-title animate-pop delay1">Happy Birthday</h1>
+        <h2 class="finale-name animate-pop delay2">Mikuu ❤️</h2>
+        <div class="finale-divider animate-pop delay3">· · · · ·</div>
+        <p class="finale-msg animate-pop delay4">
+          Thank You For Existing.<br />
+          Thank You For Being You.<br />
+          The world is so much more beautiful<br />
+          because <em>you</em> are in it. 🌸
+        </p>
+        <div class="finale-sign animate-pop delay5">
+          <span>With all my love,</span>
+          <strong>— Hassnain 💕</strong>
+        </div>
+        <div class="finale-hearts animate-pop delay6">
+          💖 💗 💖 💗 💖
+        </div>
+        <button class="nav-btn restart-btn" id="restartBtn">Replay Surprise 🔄</button>
+      </div>
+    </section>
+
+  </div><!-- /site-wrapper -->
+
+  <script src="script.js"></script>
+</body>
+</html>
